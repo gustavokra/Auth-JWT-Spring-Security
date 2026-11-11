@@ -31,10 +31,13 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(length = 100, nullable = false)
     private String name;
 
-    @Column(unique = true)
+    @Column(unique = true, length = 100, nullable = false)
     private String email;
+
+    @Column(length = 100, nullable = false)
     private String password;
 
     private int failedLoginAttempts = 0;
